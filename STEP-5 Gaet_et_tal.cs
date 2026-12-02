@@ -1,5 +1,5 @@
 //Begge grænse tal kan have den samme værdi😟
-Console.WriteLine("I dag skal du gaette et tal mellem A og B værdi. Skriv dit gaet eller stop, hvis du vil stoppe spillet:");
+Console.WriteLine("I dag skal du gaette et tal mellem A og B værdi. Skriv dit gaet eller \x1b[31mstop\x1b[0m, hvis du vil stoppe spillet:");
 Thread.Sleep(3000);
 Console.WriteLine("Skriv A værdi: ");
 
@@ -13,7 +13,7 @@ int A;
 
 while (!int.TryParse(a, out A))
 {
-    Console.WriteLine("Du skal skrive et tal!");
+    Console.WriteLine("\x1b[31mDu skal skrive et tal!\x1b[0m");
     Thread.Sleep(2000);
     Console.WriteLine("Skriv A værdi:");
     a = ClearRead();
@@ -28,7 +28,7 @@ int B;
 
 while (!int.TryParse(b, out B))
 {
-    Console.WriteLine("Du skal skrive et tal! ");
+    Console.WriteLine("\x1b[31mDu skal skrive et tal!\x1b[0m ");
     Thread.Sleep(2000);
     Console.WriteLine("Skriv B værdi:");
     b = ClearRead();
@@ -52,7 +52,7 @@ while (input != "stop")
 
         else if (gaet > B || gaet < A)
         {
-            Console.WriteLine($"Tallet {gaet} rammer ikke range {A}-{B}");  //MANGLER I FLOWCHART =========================😶‍🌫️😶‍🌫️😶‍🌫️=============================================
+            Console.WriteLine($"\x1b[31mTallet {gaet} rammer ikke range {A}-{B}\x1b[0m \n Dit gaet?:");  //MANGLER I FLOWCHART =========================😶‍🌫️😶‍🌫️😶‍🌫️=============================================
         }
 
         else if (gaet > hemmeligTal)
@@ -64,16 +64,11 @@ while (input != "stop")
         {
             Console.WriteLine("Gættet var lavt");
         }
-
-        else
-        {
-        Console.WriteLine("Det var forkert, prøv igen :");
-        }
          
     }
     else
     {
-        Console.WriteLine("Du skal skrive et tal!");
+        Console.WriteLine("\x1b[31mDu skal skrive et tal!\x1b[0m");
         Thread.Sleep(2000);
         Console.WriteLine("Dit gaet?:");
 
