@@ -1,9 +1,8 @@
-//Begge grænse tal kan have den samme værdi😟
-Console.WriteLine("I dag skal du gaette et tal mellem A og B værdi. Skriv dit gaet eller \x1b[31mstop\x1b[0m, hvis du vil stoppe spillet:");
-Thread.Sleep(3000);
-Console.WriteLine("Skriv A værdi: ");
+Console.WriteLine("I dag skal du gaette et tal mellem A og B vaerdi. Skriv dit gaet eller \x1b[31mstop\x1b[0m, hvis du vil stoppe spillet:");
+//Thread.Sleep(3000);
+Console.WriteLine("Skriv A vaerdi: ");
 
-string ClearRead()
+static string ClearRead()
 {
     return (Console.ReadLine() ?? "").ToLower().Trim();
 }
@@ -15,23 +14,46 @@ while (!int.TryParse(a, out A))
 {
     Console.WriteLine("\x1b[31mDu skal skrive et tal!\x1b[0m");
     Thread.Sleep(2000);
-    Console.WriteLine("Skriv A værdi:");
+    Console.WriteLine("Skriv A vaerdi:");
     a = ClearRead();
     
 
 }
 
 
-Console.WriteLine("Skriv B værdi: ");
+Console.WriteLine("Skriv B vaerdi: ");
 string b = ClearRead();
 int B;
 
-while (!int.TryParse(b, out B))
+while (!int.TryParse(b, out B) || B == A || B < A)
 {
+    if (B == A)
+    {
+    Console.WriteLine("B må ikke have den samme vaerdi som A"); //FEATURE
+    Thread.Sleep(2000);
+    Console.WriteLine("Skriv B vaerdi:");
+    b = ClearRead();   
+
+    }
+
+    else if (B < A)
+    {
+    Console.WriteLine("B må ikke have lavere værdi end A");
+    Thread.Sleep(2000);
+    Console.WriteLine("Skriv B vaerdi:");
+    b = ClearRead();  
+    }
+   
+    else if (!int.TryParse(ClearRead(), out B))
+    {
     Console.WriteLine("\x1b[31mDu skal skrive et tal!\x1b[0m ");
     Thread.Sleep(2000);
-    Console.WriteLine("Skriv B værdi:");
-    b = ClearRead();
+    Console.WriteLine("Skriv B vaerdi:");
+    b = ClearRead();   
+    } 
+
+    
+    
 
 }
 
@@ -47,22 +69,23 @@ while (input != "stop")
         if (gaet == hemmeligTal)
         {
         Console.WriteLine("Tillyke, dit gaet er rigtig!");
+        Bedømmelse();
         break;
         }
 
         else if (gaet > B || gaet < A)
         {
-            Console.WriteLine($"\x1b[31mTallet {gaet} rammer ikke range {A}-{B}\x1b[0m \n Dit gaet?:");  //MANGLER I FLOWCHART =========================😶‍🌫️😶‍🌫️😶‍🌫️=============================================
+            Console.WriteLine($"\x1b[31mTallet {gaet} rammer ikke range {A}-{B}\x1b[0m \n Dit gaet?:");//FEATURE
         }
 
         else if (gaet > hemmeligTal)
         {
-            Console.WriteLine("Gættet var højt");
+            Console.WriteLine("Gaettet var højt");
         }
 
         else if (gaet < hemmeligTal)
         {
-            Console.WriteLine("Gættet var lavt");
+            Console.WriteLine("Gaettet var lavt");
         }
          
     }
@@ -81,6 +104,34 @@ if (input == "stop")
 {
     Console.WriteLine($"Svaret var {hemmeligTal} ");
     Console.WriteLine("Farvel");
+}
+
+static void Bedømmelse()
+{
+    int karakter;
+    while (true)
+    {
+        Console.WriteLine("Hvordan vil du bedømme dette spil fra 1 til 10");
+        string rateInput = ClearRead();
+        
+        if (!int.TryParse(rateInput, out karakter))
+        {
+            Console.WriteLine("Du skal skrive et tal fra 1 til 10");
+        }
+
+        else if (karakter != 10)
+        {
+            continue;
+        }
+
+        else
+        {
+        Console.WriteLine("Tak for dit ærlig svar! Vi var ikke i tvivl om, at du virkelig nød dette spil.");
+        break;
+        }
+    }
+
+
 }
 
 
