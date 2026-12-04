@@ -1,6 +1,7 @@
 ﻿while (true)
 {
     Console.Clear();
+    int forsøg;
     spillet();
     if (!igen())
     {
@@ -26,11 +27,12 @@ static void Bedømmelse()
         }
         else if (karakter != 10)
         {
+            Console.WriteLine("Spillet var ikke så slem altså");
             continue;
         }
         else
         {
-            Console.WriteLine("Tak for dit ærlig svar! Vi var ikke i tvivl om, at du virkelig nød dette spil.");
+            Console.WriteLine("Selvfølgelig er spillet 10 ud af 10! Tak for dit ærlig svar! Vi var ikke i tvivl om, at du virkelig nød dette spil.");
             break;
         }
     }
@@ -86,6 +88,7 @@ static void spillet()
     {
         if (int.TryParse(input, out int gaet))
         {
+            forsøg ++;
             if (gaet == hemmeligTal)
             {
                 Console.WriteLine("Tillyke, dit gaet er rigtig!");
