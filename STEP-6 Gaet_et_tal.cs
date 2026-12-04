@@ -1,5 +1,6 @@
 ﻿while (true)
 {
+    Console.Clear();
     spillet();
     if (!igen())
     {
