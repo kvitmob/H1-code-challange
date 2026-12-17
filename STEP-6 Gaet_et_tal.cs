@@ -1,7 +1,6 @@
 ﻿while (true)
 {
     Console.Clear();
-    int forsøg;
     spillet();
     if (!igen())
     {
@@ -84,6 +83,9 @@ static void spillet()
     int hemmeligTal = Random.Shared.Next(A, B + 1);
     Console.WriteLine($"Nu skal du gaette et tal mellem {A} og {B}");
     string input = ClearRead();
+
+    int forsøg = 0;
+
     while (input != "stop")
     {
         if (int.TryParse(input, out int gaet))
@@ -91,9 +93,9 @@ static void spillet()
             forsøg ++;
             if (gaet == hemmeligTal)
             {
-                Console.WriteLine("Tillyke, dit gaet er rigtig!");
+                Console.WriteLine($"Tillyke, dit gaet er rigtig! Det tog {forsøg} forsøg.");
                 Bedømmelse();
-                return;      //почему                     
+                return;
             }
             else if (gaet < A || gaet > B)
             {
@@ -101,7 +103,9 @@ static void spillet()
             }                   
             else if (gaet > hemmeligTal)
             {
+                Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine("Gaettet var højt");
+                Console.ResetColor();
             }
             else
             {
