@@ -1,101 +1,115 @@
 
+// Abstrakt basisklasse for alle figurer. Hver figur skal kunne beregne sit eget areal.
 abstract class Shape
 {
+    // Returnerer arealet af figuren. Skal implementeres i den konkrete figur.
     public abstract double GetArea();
 }
 
+// Cirkel: arealet beregnes ud fra radius (A = π * r²).
 class Cirkel : Shape
 {
-    private double mål; //radius
-    public double Mål
+    private double radius;
+    public double Radius
     {
-        get { return mål; }
-        set { mål = value; }
+        get { return radius; }
+        set { radius = value; }
     }
 
-    public Cirkel(double mål)
+    // Opretter en cirkel med den angivne radius.
+    public Cirkel(double radius)
     {
-        Mål = mål;   
+        Radius = radius;
     }
 
+    // A = π * r * r
     public override double GetArea()
     {
-        return Math.PI * Mål * Mål;
+        return Math.PI * Radius * Radius;
     }
 }
 
 
+// Rektangel: arealet er bredde * højde (A = a * b).
 class Rektangel : Shape
 {
-    private double mål1;
-   
-    public double Mål1
+    private double bredde;
+
+    public double Bredde
     {
-        get { return mål1; }
-        set { mål1 = value; }
+        get { return bredde; }
+        set { bredde = value; }
     }
 
 
-    private double mål2;
-    public double Mål2
+    private double højde;
+    public double Højde
     {
-        get { return mål2; }
-        set { mål2 = value; }
+        get { return højde; }
+        set { højde = value; }
     }
 
-    public Rektangel(double mål1, double mål2)
+    // Opretter et rektangel med bredde og højde.
+    public Rektangel(double bredde, double højde)
     {
-        Mål1 = mål1;
-        Mål2 = mål2;   
+        Bredde = bredde;
+        Højde = højde;
     }
 
+    // A = bredde * højde
     public override double GetArea()
     {
-        return Mål1 * Mål2;
+        return Bredde * Højde;
     }
 }
 
+// Trekant: arealet beregnes ud fra grundlinje og højde (A = ½ * g * h).
 class Trekant : Shape
 {
-    private double målGL;
-   
-    public double MålGL
+    private double grundlinje;
+
+    public double Grundlinje
     {
-        get { return målGL; }
-        set { målGL = value; }
+        get { return grundlinje; }
+        set { grundlinje = value; }
     }
 
 
-    private double målH;
-    public double MålH
+    private double højde;
+    public double Højde
     {
-        get { return målH; }
-        set { målH = value; }
+        get { return højde; }
+        set { højde = value; }
     }
 
-    public Trekant(double målGL, double målH) // grundlinje og højde
+    // Opretter en trekant med grundlinje og højde.
+    public Trekant(double grundlinje, double højde)
     {
-        MålGL = målGL;
-        MålH = målH;   
+        Grundlinje = grundlinje;
+        Højde = højde;
     }
 
+    // A = 0.5 * grundlinje * højde
     public override double GetArea()
     {
-        return 0.5 * MålGL * MålH;
+        return 0.5 * Grundlinje * Højde;
     }
 }
 
-class Program 
+// Program: indeholder startpunktet for programmet (Main).
+class Program
 {
     static void Main()
     {
+        // Liste med figurer. Takket være arv kan alle gemmes som Shape.
         List<Shape> shapes = new List<Shape>();
         shapes.Add(new Cirkel(5));
         shapes.Add(new Rektangel(5, 3));
         shapes.Add(new Trekant(5, 3));
-        
-         
-        foreach (Shape shape in shapes) 
+
+
+        // Gennemgår alle figurer og udskriver arealet af hver enkelt.
+        foreach (Shape shape in shapes)
         {
             Console.WriteLine(shape.GetArea());
         }
